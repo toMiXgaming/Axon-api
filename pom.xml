@@ -34,6 +34,17 @@
 
     <build>
         <finalName>AxonAPI-${project.version}</finalName>
+        <plugins>
+            <plugin>
+                <!-- JitPack ma stary domyślny kompilator; bez tej wersji buduje pod Javę 5 i się wywraca. -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <release>21</release>
+                </configuration>
+            </plugin>
+        </plugins>
         <resources>
             <resource>
                 <directory>src/main/resources</directory>
