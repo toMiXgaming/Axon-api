@@ -18,8 +18,23 @@ public interface AxonGunsApi {
     /** Czy jest broń o tym id albo aliasie. */
     boolean hasGun(String idOrAlias);
 
+    /** Statystyki broni o tym id albo aliasie; puste, gdy takiej broni nie ma. */
+    Optional<GunInfo> gun(String idOrAlias);
+
     /** Nowy przedmiot broni o tym id albo aliasie; pusty, gdy takiej broni nie ma. */
     Optional<ItemStack> createGun(String idOrAlias);
+
+    /** Typy amunicji (np. {@code 9mm}, {@code 556}). */
+    Set<String> ammoTypes();
+
+    /** Naboje danego typu; puste, gdy AxonGuns nie zna typu. */
+    Optional<ItemStack> createAmmo(String type, int amount);
+
+    /** Id materiałów wybuchowych z {@code wybuchowe.yml} (granaty, C4, mina). */
+    Set<String> explosiveIds();
+
+    /** Materiał wybuchowy; pusty, gdy AxonGuns go nie zna. */
+    Optional<ItemStack> createExplosive(String id, int amount);
 
     /** Id broni AxonGuns w tym przedmiocie; pusty, gdy to nie broń AxonGuns. */
     Optional<String> gunId(ItemStack item);

@@ -23,12 +23,13 @@ AxonUpdater pobiera go jak inne pluginy (artefakt `AxonAPI`).
 <dependency>
     <groupId>com.github.toMiXgaming</groupId>
     <artifactId>axon-api</artifactId>
-    <version>v1.0.0</version>
+    <version>COMMIT</version>
     <scope>provided</scope>
 </dependency>
 ```
 
 `plugin.yml`: `depend: [AxonAPI]` (albo `softdepend`, gdy plugin ma działać bez niego).
+`COMMIT` to skrót commita z `main` (np. `f2abf08261`) albo tag, jeśli jest. JitPack buduje go przy pierwszym pobraniu.
 Zakres `provided` jest ważny: API nie może trafić do jara pluginu, bo każda kopia to dla Javy inna klasa.
 
 Plugin, który coś udostępnia, rejestruje to przy włączaniu:
@@ -47,6 +48,6 @@ AxonApi.guns().flatMap(g -> g.createGun("ak47")).ifPresent(player.getInventory()
 
 | Interfejs | Daje | Korzysta |
 | --- | --- | --- |
-| `AxonGunsApi` | AxonGuns | AxonItems, AXON-Structure, AxonNPC2 |
+| `AxonGunsApi` (bronie, statystyki, amunicja, wybuchowe) | AxonGuns | AxonItems, AXON-Structure, AxonNPC2 |
 
 Kolejne (AXON-Structure dla AxonNPC2, AxonItems, AxonPlot) dochodzą stopniowo.
