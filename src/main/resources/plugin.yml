@@ -1,0 +1,5 @@
+name: AxonAPI
+version: '${project.version}'
+main: pl.axoncore.api.AxonApiPlugin
+api-version: '1.21'
+description: Wspólne interfejsy pluginów AxonCore. Sam nic nie robi, ale musi być na serwerze.
