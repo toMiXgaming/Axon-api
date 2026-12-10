@@ -2,6 +2,7 @@ package pl.axoncore.api;
 
 import org.bukkit.Bukkit;
 import pl.axoncore.api.guns.AxonGunsApi;
+import pl.axoncore.api.plot.AxonPlotsApi;
 
 import java.util.Optional;
 
@@ -18,5 +19,10 @@ public final class AxonApi {
     /** API AxonGuns: bronie po id, przedmioty broni i strzały z dowolnej istoty. */
     public static Optional<AxonGunsApi> guns() {
         return Optional.ofNullable(Bukkit.getServicesManager().load(AxonGunsApi.class));
+    }
+
+    /** API AxonPlot: działki i rajdy. */
+    public static Optional<AxonPlotsApi> plots() {
+        return Optional.ofNullable(Bukkit.getServicesManager().load(AxonPlotsApi.class));
     }
 }

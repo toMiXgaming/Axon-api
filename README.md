@@ -49,5 +49,6 @@ AxonApi.guns().flatMap(g -> g.createGun("ak47")).ifPresent(player.getInventory()
 | Interfejs | Daje | Korzysta |
 | --- | --- | --- |
 | `AxonGunsApi` (bronie, statystyki, amunicja, wybuchowe) | AxonGuns | AxonItems, AXON-Structure, AxonNPC2 |
+| `AxonPlotsApi` (działki, rajdy) | AxonPlot | AxonScoreboard |
 
 Kolejne (AXON-Structure dla AxonNPC2, AxonItems, AxonPlot) dochodzą stopniowo.
