@@ -1,4 +1,8 @@
 jdk:
   - openjdk21
+# Obraz JitPacka bywa ze starym Mavenem (maven-compiler-plugin 3.13 chce 3.6.3+).
+before_install:
+  - sdk install maven 3.9.9
+  - sdk use maven 3.9.9
 install:
   - mvn -B install -DskipTests -Drevision=$VERSION
