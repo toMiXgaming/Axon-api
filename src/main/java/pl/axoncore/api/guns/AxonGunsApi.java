@@ -36,6 +36,14 @@ public interface AxonGunsApi {
     /** Materiał wybuchowy; pusty, gdy AxonGuns go nie zna. */
     Optional<ItemStack> createExplosive(String id, int amount);
 
+    /**
+     * Pusty magazynek do broni ładowanej magazynkami (np. AK-47); pusty wynik, gdy broń go nie używa
+     * albo AxonGuns jej nie zna. Metoda domyślna, więc starsze AxonGuns dalej się ładują.
+     */
+    default Optional<ItemStack> createMagazine(String gunIdOrAlias, int rounds) {
+        return Optional.empty();
+    }
+
     /** Id broni AxonGuns w tym przedmiocie; pusty, gdy to nie broń AxonGuns. */
     Optional<String> gunId(ItemStack item);
 
